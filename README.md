@@ -3,8 +3,8 @@
 Decorate your profile picture with frames and stickers, then save it for Discord. Everything runs
 in the browser: your photo never leaves your device.
 
-> **Status:** in development, aiming for v1.0 on 12 December with the Christmas, New Year,
-> Chamba Lab and Mood themes.
+> **Status:** live, with the Christmas, New Year, Chamba Lab, Mood and Game on themes. People can
+> also bring their own images as stickers; like the photo, they never leave the device.
 
 ## Develop
 

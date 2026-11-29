@@ -152,6 +152,9 @@ export function EditorScreen({ photo, initialHistory, onClose, onReplacePhoto, o
   const tint = selectedSticker && assets.get(selectedSticker.ref)?.tint;
   // Dragging inside the colour picker previews; closing it makes one undo step.
   const tintGestureStart = useRef<Scene | null>(null);
+  const meter = selectedSticker && assets.get(selectedSticker.ref)?.meter;
+  // The same for the level slider of a bar sticker.
+  const levelGestureStart = useRef<Scene | null>(null);
   // "Behind the photo" only makes sense where the sticker would still show: a cut-out photo, or one
   // that no longer covers the canvas. A sticker already behind keeps the button so it can come back.
   const canGoBehind =
@@ -205,6 +208,27 @@ export function EditorScreen({ photo, initialHistory, onClose, onReplacePhoto, o
                   type: 'preview',
                   action: { type: 'setTint', uid: selected, tint: color },
                 });
+                dispatch({ type: 'checkpoint', before });
+              },
+            }
+          : null
+      }
+      level={
+        meter
+          ? {
+              value: selectedSticker.level ?? meter.default,
+              onPreview: (level) => {
+                levelGestureStart.current ??= scene;
+                dispatch({ type: 'preview', action: { type: 'setLevel', uid: selected, level } });
+              },
+              onPreviewEnd: (level) => {
+                const before = levelGestureStart.current;
+                levelGestureStart.current = null;
+                if (!before) {
+                  commit({ type: 'setLevel', uid: selected, level });
+                  return;
+                }
+                dispatch({ type: 'preview', action: { type: 'setLevel', uid: selected, level } });
                 dispatch({ type: 'checkpoint', before });
               },
             }

@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "id": "game-on",
+  "name": "Game on",
+  "icon": "icon.svg",
+  "order": 30,
+  "frames": [
+    {
+      "id": "neon-ring",
+      "name": "Neon",
+      "src": "frames/neon-ring.svg"
+    },
+    {
+      "id": "pixel-ring",
+      "name": "Pixels",
+      "src": "frames/pixel-ring.svg"
+    }
+  ],
+  "stickers": [
+    {
+      "id": "health-bar",
+      "name": "Health bar",
+      "src": "stickers/health-bar.svg",
+      "defaults": {
+        "x": 0.5,
+        "y": 0.1,
+        "scale": 0.5,
+        "rotation": 0
+      },
+      "tint": {
+        "colors": ["#43A047", "#81C784", "#2E7D32"],
+        "suggested": {
+          "name": "Purple",
+          "color": "#8E24AA"
+        }
+      },
+      "meter": {
+        "default": 0.8,
+        "levels": [
+          {
+            "upTo": 0.25,
+            "color": "#E53935"
+          },
+          {
+            "upTo": 0.5,
+            "color": "#F9A825"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mana-bar",
+      "name": "Mana bar",
+      "src": "stickers/mana-bar.svg",
+      "defaults": {
+        "x": 0.5,
+        "y": 0.23,
+        "scale": 0.5,
+        "rotation": 0
+      },
+      "tint": {
+        "colors": ["#42A5F5", "#90CAF9", "#1E7BC8"],
+        "suggested": {
+          "name": "Purple",
+          "color": "#8E24AA"
+        }
+      },
+      "meter": {
+        "default": 0.6
+      }
+    },
+    {
+      "id": "stamina-bar",
+      "name": "Stamina bar",
+      "src": "stickers/stamina-bar.svg",
+      "defaults": {
+        "x": 0.5,
+        "y": 0.9,
+        "scale": 0.5,
+        "rotation": 0
+      },
+      "tint": {
+        "colors": ["#F9A825", "#FFE082", "#E0901A"],
+        "suggested": {
+          "name": "Green",
+          "color": "#43A047"
+        }
+      },
+      "meter": {
+        "default": 0.6
+      }
+    },
+    {
+      "id": "controller",
+      "name": "Controller",
+      "src": "stickers/controller.svg",
+      "defaults": {
+        "x": 0.76,
+        "y": 0.78,
+        "scale": 0.36,
+        "rotation": -12
+      },
+      "tint": {
+        "colors": ["#F3F0EA", "#DAD4CB"],
+        "suggested": {
+          "name": "Green",
+          "color": "#43A047"
+        }
+      }
+    },
+    {
+      "id": "pixel-heart",
+      "name": "Extra life",
+      "src": "stickers/pixel-heart.svg",
+      "defaults": {
+        "x": 0.2,
+        "y": 0.78,
+        "scale": 0.22,
+        "rotation": 0
+      },
+      "tint": {
+        "colors": ["#E53935", "#B71C1C"],
+        "suggested": {
+          "name": "Green",
+          "color": "#43A047"
+        }
+      }
+    },
+    {
+      "id": "pixel-coin",
+      "name": "Coin",
+      "src": "stickers/pixel-coin.svg",
+      "defaults": {
+        "x": 0.84,
+        "y": 0.5,
+        "scale": 0.2,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "trophy",
+      "name": "Trophy",
+      "src": "stickers/trophy.svg",
+      "defaults": {
+        "x": 0.8,
+        "y": 0.78,
+        "scale": 0.26,
+        "rotation": 8
+      },
+      "tint": {
+        "colors": ["#F9A825", "#E0901A"],
+        "suggested": {
+          "name": "Silver",
+          "color": "#B0BEC5"
+        }
+      }
+    },
+    {
+      "id": "arcade-stick",
+      "name": "Arcade stick",
+      "src": "stickers/arcade-stick.svg",
+      "defaults": {
+        "x": 0.22,
+        "y": 0.78,
+        "scale": 0.3,
+        "rotation": -8
+      },
+      "tint": {
+        "colors": ["#E53935", "#B71C1C"],
+        "suggested": {
+          "name": "Blue",
+          "color": "#42A5F5"
+        }
+      }
+    }
+  ],
+  "credits": [
+    {
+      "author": "Chamba Lab",
+      "assets": [
+        "neon-ring",
+        "pixel-ring",
+        "health-bar",
+        "mana-bar",
+        "stamina-bar",
+        "controller",
+        "pixel-heart",
+        "pixel-coin",
+        "trophy",
+        "arcade-stick"
+      ]
+    }
+  ]
+}

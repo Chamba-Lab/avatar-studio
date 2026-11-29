@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { assets } from '../themes/catalog.ts';
+import { levelColor, meterSvg, snapLevel } from '../themes/meter.ts';
 import { tintSvg } from '../themes/tint.ts';
 
 const svgText = new Map<string, Promise<string>>();
-const tinted = new Map<string, string>();
+const drawn = new Map<string, string>();
 
 /** The SVG source of a sticker file, fetched once. It is one of the app's own static files. */
 function loadSvg(src: string): Promise<string> {
@@ -16,31 +17,39 @@ function loadSvg(src: string): Promise<string> {
 }
 
 /**
- * The image URL to draw for a sticker: its own file, or for a tinted one a recoloured copy of the
- * SVG as a data URL. Until the recoloured copy is ready, the original is shown.
+ * The image URL to draw for a sticker: its own file, or for a recoloured or bar sticker an edited
+ * copy of the SVG as a data URL. A bar's fill follows its level, and its colour can follow the level
+ * too unless the person picked one. Until the edited copy is ready, the original is shown.
  */
-export function useStickerSrc(ref: string, tint: string | undefined): string | undefined {
+export function useStickerSrc(
+  ref: string,
+  tint: string | undefined,
+  level: number | undefined,
+): string | undefined {
   const info = assets.get(ref);
-  const key = info?.tint && tint ? `${ref}|${tint}` : null;
+  const meter = info?.meter;
+  const fill = meter ? snapLevel(level ?? meter.default) : null;
+  const color = tint ?? (meter && fill !== null ? levelColor(meter, fill) : null) ?? undefined;
+  const recolour = info?.tint && color ? color : undefined;
+  const key = recolour || fill !== null ? `${ref}|${recolour ?? ''}|${fill ?? ''}` : null;
   const [, setReady] = useState(0);
 
   useEffect(() => {
-    if (!key || !info?.tint || !tint || tinted.has(key)) return;
+    if (!key || !info || drawn.has(key)) return;
     let cancelled = false;
-    const colors = info.tint.colors;
     loadSvg(info.src)
       .then((text) => {
-        tinted.set(
-          key,
-          `data:image/svg+xml;charset=utf-8,${encodeURIComponent(tintSvg(text, colors, tint))}`,
-        );
+        let out = text;
+        if (recolour && info.tint) out = tintSvg(out, info.tint.colors, recolour);
+        if (fill !== null) out = meterSvg(out, fill);
+        drawn.set(key, `data:image/svg+xml;charset=utf-8,${encodeURIComponent(out)}`);
         if (!cancelled) setReady((n) => n + 1);
       })
-      .catch(() => console.warn(`Could not tint sticker: ${ref}`));
+      .catch(() => console.warn(`Could not draw sticker: ${ref}`));
     return () => {
       cancelled = true;
     };
-  }, [key, info, tint, ref]);
+  }, [key, info, recolour, fill, ref]);
 
-  return (key && tinted.get(key)) || info?.src;
+  return (key && drawn.get(key)) || info?.src;
 }

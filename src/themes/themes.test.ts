@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { isInSeason } from './catalog.ts';
+import { hasMeterRect } from './meter.ts';
 
 const THEMES_DIR = join(import.meta.dirname);
 const KB = 1024;
@@ -38,6 +39,19 @@ const themeSchema = z.strictObject({
                 name: z.string().min(1).max(24),
                 color: z.string().regex(/^#[0-9A-Fa-f]{6}$/, '#RRGGBB'),
               })
+              .optional(),
+          })
+          .optional(),
+        meter: z
+          .strictObject({
+            default: z.number().min(0).max(1),
+            levels: z
+              .array(
+                z.strictObject({
+                  upTo: z.number().min(0).max(1),
+                  color: z.string().regex(/^#[0-9A-Fa-f]{6}$/, '#RRGGBB'),
+                }),
+              )
               .optional(),
           })
           .optional(),
@@ -118,7 +132,13 @@ describe.each(themeIds)('theme %s', (themeId) => {
       id: string;
       src: string;
       tint?: { colors: string[] };
+      meter?: unknown;
     }>) {
+      if (s.meter) {
+        expect(s.src.endsWith('.svg'), `${s.id}: only SVG stickers can be bars`).toBe(true);
+        const svg = readFileSync(join(dir, s.src), 'utf8');
+        expect(hasMeterRect(svg), `${s.id}: a bar needs <rect id="meter" width="…">`).toBe(true);
+      }
       if (!s.tint) continue;
       expect(s.src.endsWith('.svg'), `${s.id}: only SVG stickers can be tinted`).toBe(true);
       const text = readFileSync(join(dir, s.src), 'utf8').toUpperCase();

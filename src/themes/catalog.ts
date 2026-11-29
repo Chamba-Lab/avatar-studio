@@ -1,4 +1,4 @@
-import type { Placement, StickerTint, Theme, ThemeData } from './types.ts';
+import type { Placement, StickerMeter, StickerTint, Theme, ThemeData } from './types.ts';
 
 const themeFiles = import.meta.glob<ThemeData>('./*/theme.json', {
   eager: true,
@@ -61,10 +61,11 @@ export type AssetInfo = {
   kind: 'frame' | 'sticker';
   /** Set on vector stickers that can be recoloured. */
   tint?: StickerTint;
+  /** Set on bar stickers whose fill can be adjusted. */
+  meter?: StickerMeter;
 };
 
-/** Every frame and sticker by its global key, so a scene can mix assets from any theme. */
-export const assets: ReadonlyMap<string, AssetInfo> = new Map(
+const assetMap = new Map<string, AssetInfo>(
   themes.flatMap((t) => [
     ...t.frames.map((f): [string, AssetInfo] => [
       assetKey(t.id, f.id),
@@ -79,7 +80,16 @@ export const assets: ReadonlyMap<string, AssetInfo> = new Map(
         src: s.src,
         kind: 'sticker',
         tint: s.tint,
+        meter: s.meter,
       },
     ]),
   ]),
 );
+
+/** Every frame and sticker by its global key, so a scene can mix assets from any theme. */
+export const assets: ReadonlyMap<string, AssetInfo> = assetMap;
+
+/** Adds an asset that is not part of a theme folder, such as an image the person brings. */
+export function registerAsset(info: AssetInfo) {
+  assetMap.set(info.key, info);
+}

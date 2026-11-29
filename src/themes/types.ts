@@ -22,6 +22,16 @@ export type StickerTint = {
   suggested?: { name: string; color: string };
 };
 
+/**
+ * A bar sticker (health, mana, stamina) whose fill people can set. The SVG holds a
+ * `<rect id="meter">` inside a clip path at full width; the fill is clipped to `level` of it.
+ * `levels` optionally recolours the tint colours by level, from the lowest `upTo` up.
+ */
+export type StickerMeter = {
+  default: number;
+  levels?: Array<{ upTo: number; color: string }>;
+};
+
 export type StickerAsset = {
   id: string;
   name: string;
@@ -29,6 +39,8 @@ export type StickerAsset = {
   defaults?: Placement;
   /** Optional: lets people recolour a vector sticker. */
   tint?: StickerTint;
+  /** Optional: lets people set how full a bar sticker is. */
+  meter?: StickerMeter;
 };
 
 /** Shape of a theme.json file. See docs/theme-schema.md. */

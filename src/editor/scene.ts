@@ -16,6 +16,8 @@ export type StickerInstance = Placement & {
   behindPhoto?: boolean;
   /** Colour a tintable sticker is recoloured to (#RRGGBB); absent means its original colour. */
   tint?: string;
+  /** How full a bar sticker is (0–1); absent means the sticker's default level. */
+  level?: number;
 };
 
 /** What fills the canvas where the photo does not reach (after zooming out or moving it). */
@@ -59,6 +61,7 @@ export type SceneAction =
   | { type: 'sendToBack'; uid: string }
   | { type: 'setBehindPhoto'; uid: string; behind: boolean }
   | { type: 'setTint'; uid: string; tint: string | null }
+  | { type: 'setLevel'; uid: string; level: number }
   | { type: 'setFrame'; frame: string | null }
   | { type: 'setBackground'; background: Background }
   | { type: 'updatePhoto'; patch: Partial<PhotoTransform> }
@@ -72,6 +75,7 @@ function sanitizeSticker(s: StickerInstance): StickerInstance {
     y: clamp(s.y, -0.25, 1.25),
     scale: clamp(s.scale, MIN_STICKER_SCALE, MAX_STICKER_SCALE),
     rotation: normalizeAngle(s.rotation),
+    ...(s.level === undefined ? {} : { level: clamp(s.level, 0, 1) }),
   };
 }
 
@@ -124,6 +128,8 @@ export function applyAction(scene: Scene, action: SceneAction): Scene {
         else delete next.behindPhoto;
         return next;
       });
+    case 'setLevel':
+      return mapSticker(action.uid, (s) => ({ ...s, level: action.level }));
     case 'setTint':
       return mapSticker(action.uid, (s) => {
         const next = { ...s };

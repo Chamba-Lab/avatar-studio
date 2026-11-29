@@ -66,6 +66,13 @@ Themes are discovered at build time with `import.meta.glob("/src/themes/*/theme.
 - **Coordinates are normalized** (0–1 of the canvas side; `scale` is relative to the canvas width), so the same data works for the on-screen preview and the 1024 px export.
 - `defaults` is optional; without it a sticker is placed centered at scale 0.4.
 - `tint` is optional and only for SVG stickers. `colors` lists the hex colours of the main shape as written in the file: the first is the base, the rest its shades and highlights. When someone picks a colour, the base becomes that colour and each shade keeps its distance in hue, saturation and lightness, so the drawing keeps its depth. The editor shows the original colour, the `suggested` one and a free colour picker. Leave outlines and die-cut borders out of `colors`.
+- **Bars** (`meter`, optional, SVG only): `{ "default": 0.8, "levels": [{ "upTo": 0.25, "color": "#E53935" }] }`
+  lets people set how full the sticker is (0–1, in 5% steps) with a slider. The SVG needs a
+  `<rect id="meter" x… width…>` at full width inside a clip path applied to the fill; the app
+  shortens its width to the level. `levels` recolours the `tint` colours by level (the lowest
+  matching `upTo` wins) unless the person picked a colour. The scene stores it as `level` on the
+  sticker.
+- The id `yours` is reserved: it holds the images people bring in as stickers (`src/themes/yours.ts`).
 - An asset's global key is `themeId/assetId` (for example `christmas/santa-hat`), so IDs only have to be unique inside a theme.
 - `credits` records who made each asset. CONTRIBUTING states that contributors assign the rights to Chamba Lab.
 
@@ -102,7 +109,7 @@ Drawing order: background, stickers behind the photo, photo, frame, the other st
 | Sticker (vector)    | SVG                    | ≤ 100 KB                        | square `viewBox` plus explicit `width` and `height`; no `<text>` (letters are drawn as paths), `<style>`, `<foreignObject>`, scripts or external references |
 | Frame (illustrated) | WebP or PNG with alpha | exactly 1024 × 1024, ≤ 400 KB   | transparent circular center; decoration in the outer ring, inside the circle                                                                                |
 | Frame (vector)      | SVG                    | ≤ 100 KB                        | same layout rules and SVG restrictions as vector stickers                                                                                                   |
-| Theme icon          | SVG                    | ≤ 10 KB                         | readable at 24 px                                                                                                                                           |
+| Theme icon          | SVG                    | ≤ 10 KB                         | 24 × 24, artwork inside a 20 px circle, 1.4 px `#111` outline, flat colours; same visual weight as the other icons in the rail                              |
 
 The check also verifies that `id` matches the folder, IDs are unique, every `src` exists and `schemaVersion` is known. The schema is written with Zod as a dev dependency, so it adds nothing to the bundle.
 
