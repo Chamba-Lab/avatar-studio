@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "spartan",
+  "name": "Spartan",
+  "icon": "icon.svg",
+  "order": 35,
+  "frames": [
+    {
+      "id": "shield-ring",
+      "name": "Shield",
+      "src": "frames/shield-ring.svg"
+    },
+    {
+      "id": "hud-ring",
+      "name": "HUD",
+      "src": "frames/hud-ring.svg"
+    }
+  ],
+  "stickers": [
+    {
+      "id": "spartan-helmet",
+      "name": "Spartan helmet",
+      "src": "stickers/spartan-helmet.webp",
+      "defaults": {
+        "x": 0.78,
+        "y": 0.78,
+        "scale": 0.34,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "energy-sword",
+      "name": "Energy sword",
+      "src": "stickers/energy-sword.webp",
+      "defaults": {
+        "x": 0.24,
+        "y": 0.74,
+        "scale": 0.42,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "plasma-grenade",
+      "name": "Plasma grenade",
+      "src": "stickers/plasma-grenade.webp",
+      "defaults": {
+        "x": 0.8,
+        "y": 0.24,
+        "scale": 0.26,
+        "rotation": 10
+      }
+    },
+    {
+      "id": "ring-world",
+      "name": "Ring world",
+      "src": "stickers/ring-world.webp",
+      "defaults": {
+        "x": 0.24,
+        "y": 0.22,
+        "scale": 0.34,
+        "rotation": 0
+      }
+    }
+  ],
+  "credits": [
+    {
+      "author": "Chamba Lab (fan art under Microsoft's Game Content Usage Rules)",
+      "assets": [
+        "shield-ring",
+        "hud-ring",
+        "spartan-helmet",
+        "energy-sword",
+        "plasma-grenade",
+        "ring-world"
+      ]
+    }
+  ]
+}

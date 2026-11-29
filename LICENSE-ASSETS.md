@@ -27,6 +27,16 @@ to submit it) and you assign its rights to Chamba Lab, so it can be covered by t
 "Chamba Lab" and "Rakim" identify this community. You may mention them to refer to us, but do not
 use them in a way that suggests your project is made or endorsed by Chamba Lab.
 
+## Spartan theme (Halo fan art)
+
+The images in `src/themes/spartan/` are fan art and are **not** covered by this reservation of
+rights.
+
+Halo © Microsoft Corporation. The Spartan theme of Avatar Studio was created under Microsoft's
+"Game Content Usage Rules" using assets from Halo, and it is not endorsed by or affiliated with
+Microsoft. See <https://www.xbox.com/en-US/developers/rules>. If Microsoft withdraws that
+permission, the theme is removed.
+
 ## What it does not cover
 
 The source code, including design tokens and color values, is under the MIT license (see
