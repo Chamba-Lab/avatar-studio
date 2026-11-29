@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><circle cx="200" cy="200" r="190" fill="none" stroke="#111" stroke-width="8"/>
+<circle cx="200" cy="200" r="190" fill="none" stroke="#4FC3F7" stroke-width="3.5"/>
+<g fill="none" stroke-linecap="butt"><g stroke="#111" stroke-width="16"><path d="M93.8 59.6A176 176 0 0 1 110.7 48.4"/><path d="M115.5 45.6A176 176 0 0 1 133.8 36.9"/><path d="M138.9 34.9A176 176 0 0 1 158.3 29.0"/><path d="M163.7 27.8A176 176 0 0 1 183.7 24.8"/><path d="M189.3 24.3A176 176 0 0 1 209.5 24.3"/><path d="M215.0 24.6A176 176 0 0 1 235.1 27.5"/><path d="M240.5 28.7A176 176 0 0 1 259.9 34.5"/><path d="M265.1 36.5A176 176 0 0 1 283.4 45.0"/><path d="M288.3 47.7A176 176 0 0 1 305.2 58.9"/></g><g stroke="#4FC3F7" stroke-width="10"><path d="M93.8 59.6A176 176 0 0 1 110.7 48.4"/><path d="M115.5 45.6A176 176 0 0 1 133.8 36.9"/><path d="M138.9 34.9A176 176 0 0 1 158.3 29.0"/><path d="M163.7 27.8A176 176 0 0 1 183.7 24.8"/><path d="M189.3 24.3A176 176 0 0 1 209.5 24.3"/><path d="M215.0 24.6A176 176 0 0 1 235.1 27.5"/><path d="M240.5 28.7A176 176 0 0 1 259.9 34.5"/><path d="M265.1 36.5A176 176 0 0 1 283.4 45.0"/><path d="M288.3 47.7A176 176 0 0 1 305.2 58.9"/></g>
+<g stroke="#111" stroke-width="15"><path d="M364.5 105.0A190 190 0 0 1 387.1 167.0"/><path d="M12.9 167.0A190 190 0 0 1 35.5 105.0"/><path d="M322.1 345.5A190 190 0 0 1 265.0 378.5"/><path d="M135.0 378.5A190 190 0 0 1 77.9 345.5"/></g><g stroke="#B3E5FC" stroke-width="8"><path d="M364.5 105.0A190 190 0 0 1 387.1 167.0"/><path d="M12.9 167.0A190 190 0 0 1 35.5 105.0"/><path d="M322.1 345.5A190 190 0 0 1 265.0 378.5"/><path d="M135.0 378.5A190 190 0 0 1 77.9 345.5"/></g></g>
+<g stroke="#111" stroke-width="5">
+<circle cx="96" cy="316" r="46" fill="#0D2A3A"/>
+<path d="M96 316L66 281A46 46 0 0 1 108 272Z" fill="#4FC3F7" opacity=".45" stroke="none"/>
+<circle cx="96" cy="316" r="27" fill="none" stroke="#4FC3F7" stroke-width="2"/>
+<path d="M56 316h80M96 276v80" stroke="#4FC3F7" stroke-width="1.5"/>
+<circle cx="96" cy="316" r="46" fill="none" stroke="#4FC3F7" stroke-width="3"/>
+<circle cx="96" cy="316" r="49" fill="none" stroke="#111" stroke-width="3"/>
+<circle cx="80" cy="294" r="5" fill="#E53935" stroke-width="2.5"/>
+<circle cx="116" cy="328" r="5" fill="#E53935" stroke-width="2.5"/>
+<circle cx="96" cy="316" r="4" fill="#E1F5FE" stroke-width="2.5"/></g></svg>
