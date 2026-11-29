@@ -57,14 +57,18 @@ function StickerNode({
 }) {
   const image = useImage(useStickerSrc(sticker.ref, sticker.tint, sticker.level));
   const nodeRef = useRef<Konva.Image>(null);
+  const appeared = useRef(false);
   useEffect(() => {
     if (image) onLoaded();
   }, [image, onLoaded]);
 
-  // Pop in when the sticker first appears: a small overshoot reads as "placed".
+  // Pop in when the sticker first appears: a small overshoot reads as "placed". A new image for the
+  // same sticker (a colour or bar level change) must not replay it, or the sticker flickers.
   useEffect(() => {
     const node = nodeRef.current;
-    if (!image || !node || prefersReducedMotion()) return;
+    if (!image || !node || appeared.current) return;
+    appeared.current = true;
+    if (prefersReducedMotion()) return;
     const sx = node.scaleX();
     const sy = node.scaleY();
     node.scale({ x: sx * 0.6, y: sy * 0.6 });
@@ -81,7 +85,7 @@ function StickerNode({
     return () => {
       tween.finish();
     };
-    // Only on first appearance, not on every move or resize.
+    // Only on first appearance, not on every move, resize or new image.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [image]);
   if (!image) return null;
