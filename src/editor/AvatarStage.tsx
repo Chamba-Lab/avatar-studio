@@ -55,7 +55,7 @@ function StickerNode({
   onCommit: (action: SceneAction) => void;
   onLoaded: () => void;
 }) {
-  const image = useImage(useStickerSrc(sticker.ref, sticker.tint));
+  const image = useImage(useStickerSrc(sticker.ref, sticker.tint, sticker.level));
   const nodeRef = useRef<Konva.Image>(null);
   useEffect(() => {
     if (image) onLoaded();

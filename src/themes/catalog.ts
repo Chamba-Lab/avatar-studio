@@ -1,4 +1,4 @@
-import type { Placement, StickerTint, Theme, ThemeData } from './types.ts';
+import type { Placement, StickerMeter, StickerTint, Theme, ThemeData } from './types.ts';
 
 const themeFiles = import.meta.glob<ThemeData>('./*/theme.json', {
   eager: true,
@@ -61,6 +61,8 @@ export type AssetInfo = {
   kind: 'frame' | 'sticker';
   /** Set on vector stickers that can be recoloured. */
   tint?: StickerTint;
+  /** Set on bar stickers whose fill can be adjusted. */
+  meter?: StickerMeter;
 };
 
 const assetMap = new Map<string, AssetInfo>(
@@ -78,6 +80,7 @@ const assetMap = new Map<string, AssetInfo>(
         src: s.src,
         kind: 'sticker',
         tint: s.tint,
+        meter: s.meter,
       },
     ]),
   ]),

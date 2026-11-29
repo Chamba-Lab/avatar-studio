@@ -43,6 +43,8 @@ Key ideas:
   size.
 - **Themes are data**: adding art never touches app code, and `src/themes/themes.test.ts`
   validates every theme and file. SVG stickers can declare a `tint` so people recolour them.
+- **Bar stickers**: a sticker with `meter` (health, mana, stamina) gets a level slider; the fill is
+  clipped in the SVG and can change colour by level (`src/themes/meter.ts`).
 - **Your own stickers**: the "Yours" section turns an image from the device into a sticker
   (`src/themes/yours.ts`). It is decoded in the browser, kept only for the session and never
   uploaded. It is also how people use logos we cannot ship (third-party brands).

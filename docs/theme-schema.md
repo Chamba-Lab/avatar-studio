@@ -66,6 +66,12 @@ Themes are discovered at build time with `import.meta.glob("/src/themes/*/theme.
 - **Coordinates are normalized** (0–1 of the canvas side; `scale` is relative to the canvas width), so the same data works for the on-screen preview and the 1024 px export.
 - `defaults` is optional; without it a sticker is placed centered at scale 0.4.
 - `tint` is optional and only for SVG stickers. `colors` lists the hex colours of the main shape as written in the file: the first is the base, the rest its shades and highlights. When someone picks a colour, the base becomes that colour and each shade keeps its distance in hue, saturation and lightness, so the drawing keeps its depth. The editor shows the original colour, the `suggested` one and a free colour picker. Leave outlines and die-cut borders out of `colors`.
+- **Bars** (`meter`, optional, SVG only): `{ "default": 0.8, "levels": [{ "upTo": 0.25, "color": "#E53935" }] }`
+  lets people set how full the sticker is (0–1, in 5% steps) with a slider. The SVG needs a
+  `<rect id="meter" x… width…>` at full width inside a clip path applied to the fill; the app
+  shortens its width to the level. `levels` recolours the `tint` colours by level (the lowest
+  matching `upTo` wins) unless the person picked a colour. The scene stores it as `level` on the
+  sticker.
 - The id `yours` is reserved: it holds the images people bring in as stickers (`src/themes/yours.ts`).
 - An asset's global key is `themeId/assetId` (for example `christmas/santa-hat`), so IDs only have to be unique inside a theme.
 - `credits` records who made each asset. CONTRIBUTING states that contributors assign the rights to Chamba Lab.

@@ -114,6 +114,56 @@ function ColorRow({ colors }: { colors: Colors }) {
   );
 }
 
+type Level = {
+  /** 0–1. */
+  value: number;
+  /** While dragging the slider. */
+  onPreview: (level: number) => void;
+  /** When the slider is released (or a key step lands). */
+  onPreviewEnd: (level: number) => void;
+};
+
+/** How full a bar sticker is: a slider in 5% steps. */
+function LevelRow({ level }: { level: Level }) {
+  const input = useRef<HTMLInputElement>(null);
+  const pct = Math.round(level.value * 100);
+  // As with the colour picker: React's onChange fires on every move, the native "change" on release.
+  const onEnd = useRef(level.onPreviewEnd);
+  useEffect(() => {
+    onEnd.current = level.onPreviewEnd;
+  });
+  useEffect(() => {
+    const el = input.current;
+    if (!el) return;
+    const handler = () => onEnd.current(Number(el.value) / 100);
+    el.addEventListener('change', handler);
+    return () => el.removeEventListener('change', handler);
+  }, []);
+
+  return (
+    <div className="flex h-14 items-center gap-2.5 rounded-[18px] border border-white/10 bg-raised pr-3.5 pl-4 shadow-[0_12px_30px_rgb(0_0_0/0.4)]">
+      <input
+        ref={input}
+        type="range"
+        min={0}
+        max={100}
+        step={5}
+        value={pct}
+        aria-label="Bar level"
+        aria-valuetext={`${pct}%`}
+        onChange={(e) => level.onPreview(Number(e.target.value) / 100)}
+        className="h-11 w-32 cursor-pointer accent-accent sm:w-40"
+      />
+      <span
+        aria-hidden="true"
+        className="w-9 text-right font-display text-[13px] font-bold text-muted tabular-nums"
+      >
+        {pct}%
+      </span>
+    </div>
+  );
+}
+
 function ActionButton({
   icon,
   label,
@@ -162,6 +212,8 @@ type Props = {
   behindPhoto: { active: boolean; onToggle: () => void } | null;
   /** Recolouring for tintable stickers: original, a suggested colour and a free picker. */
   colors: Colors | null;
+  /** Fill control for bar stickers. */
+  level: Level | null;
   onDuplicate: () => void;
   onDelete: () => void;
   onDone: () => void;
@@ -176,13 +228,19 @@ export function StickerToolbar({
   onBack,
   behindPhoto,
   colors,
+  level,
   onDuplicate,
   onDelete,
   onDone,
 }: Props) {
   return (
     <div className="flex animate-[pop-in_260ms_var(--ease-out-expo)_both] flex-col items-center gap-1.5 lg:flex-row">
-      {colors && <ColorRow colors={colors} />}
+      {(level || colors) && (
+        <div className="flex flex-wrap items-center justify-center gap-1.5">
+          {level && <LevelRow level={level} />}
+          {colors && <ColorRow colors={colors} />}
+        </div>
+      )}
       <div
         role="toolbar"
         aria-label="Sticker actions"
