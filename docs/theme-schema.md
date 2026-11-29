@@ -103,7 +103,7 @@ Drawing order: background, stickers behind the photo, photo, frame, the other st
 | Sticker (vector)    | SVG                    | ≤ 100 KB                        | square `viewBox` plus explicit `width` and `height`; no `<text>` (letters are drawn as paths), `<style>`, `<foreignObject>`, scripts or external references |
 | Frame (illustrated) | WebP or PNG with alpha | exactly 1024 × 1024, ≤ 400 KB   | transparent circular center; decoration in the outer ring, inside the circle                                                                                |
 | Frame (vector)      | SVG                    | ≤ 100 KB                        | same layout rules and SVG restrictions as vector stickers                                                                                                   |
-| Theme icon          | SVG                    | ≤ 10 KB                         | readable at 24 px                                                                                                                                           |
+| Theme icon          | SVG                    | ≤ 10 KB                         | 24 × 24, artwork inside a 20 px circle, 1.4 px `#111` outline, flat colours; same visual weight as the other icons in the rail                              |
 
 The check also verifies that `id` matches the folder, IDs are unique, every `src` exists and `schemaVersion` is known. The schema is written with Zod as a dev dependency, so it adds nothing to the bundle.
 

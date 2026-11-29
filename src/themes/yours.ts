@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import yoursIcon from '../assets/yours-icon.svg';
 import { fitWithin, loadPhoto } from '../photo/loadPhoto.ts';
 import { assetKey, registerAsset } from './catalog.ts';
 import type { Theme } from './types.ts';
@@ -32,7 +33,7 @@ export function yoursTheme(list: Theme['stickers']): Theme {
     schemaVersion: 1,
     id: YOURS_ID,
     name: 'Yours',
-    iconUrl: '',
+    iconUrl: yoursIcon,
     order: -1,
     frames: [],
     stickers: list,

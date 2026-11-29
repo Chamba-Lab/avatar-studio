@@ -3,7 +3,6 @@ import { prefersReducedMotion } from '../ui/media.ts';
 import { themes } from '../themes/catalog.ts';
 import type { Theme } from '../themes/types.ts';
 import { useYourStickers, yoursTheme, YOURS_ID } from '../themes/yours.ts';
-import { Icon } from '../ui/Icon.tsx';
 import { FrameTab, NoFrameTile } from './panel/FrameTab.tsx';
 import { PhotoTab } from './panel/PhotoTab.tsx';
 import { StickerTab } from './panel/StickerTab.tsx';
@@ -119,6 +118,31 @@ export function DecorPanel(props: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tab]);
 
+  // With more themes than fit, the rail scrolls sideways: its edges fade where there is more.
+  const [railFade, setRailFade] = useState({ start: false, end: false });
+  const measureRail = () => {
+    const el = rail.current;
+    if (!el) return;
+    const start = el.scrollLeft > 2;
+    const end = el.scrollLeft + el.clientWidth < el.scrollWidth - 2;
+    setRailFade((f) => (f.start === start && f.end === end ? f : { start, end }));
+  };
+  useLayoutEffect(() => {
+    const el = rail.current;
+    if (!el) return;
+    measureRail();
+    const ro = new ResizeObserver(measureRail);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [sections.length]);
+  const fade = 28;
+  const railMask =
+    railFade.start || railFade.end
+      ? `linear-gradient(to right, ${railFade.start ? `transparent, #000 ${fade}px` : '#000'}, ${
+          railFade.end ? `#000 calc(100% - ${fade}px), transparent` : '#000'
+        })`
+      : undefined;
+
   // Keep the active icon visible when the rail itself has to scroll.
   useLayoutEffect(() => {
     rail.current
@@ -165,6 +189,8 @@ export function DecorPanel(props: Props) {
           ref={rail}
           role="group"
           aria-label="Jump to theme"
+          onScroll={measureRail}
+          style={{ maskImage: railMask, WebkitMaskImage: railMask }}
           className="-mx-1 flex shrink-0 gap-1 overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {sections.map((t) => {
@@ -183,15 +209,11 @@ export function DecorPanel(props: Props) {
                     : 'border-transparent text-muted hover:bg-white/6'
                 }`}
               >
-                {t.id === YOURS_ID ? (
-                  <Icon name="image" size={21} />
-                ) : (
-                  <img
-                    src={t.iconUrl}
-                    alt=""
-                    className={`h-[26px] w-[26px] transition-[opacity,filter] duration-200 ${on ? '' : 'opacity-80 saturate-[0.8]'}`}
-                  />
-                )}
+                <img
+                  src={t.iconUrl}
+                  alt=""
+                  className={`h-[26px] w-[26px] transition-[opacity,filter] duration-200 ${on ? '' : 'opacity-80 saturate-[0.8]'}`}
+                />
               </button>
             );
           })}

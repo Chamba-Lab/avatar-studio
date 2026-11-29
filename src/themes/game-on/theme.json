@@ -5,70 +5,135 @@
   "icon": "icon.svg",
   "order": 30,
   "frames": [
-    { "id": "neon-ring", "name": "Neon", "src": "frames/neon-ring.svg" },
-    { "id": "pixel-ring", "name": "Pixels", "src": "frames/pixel-ring.svg" }
+    {
+      "id": "neon-ring",
+      "name": "Neon",
+      "src": "frames/neon-ring.svg"
+    },
+    {
+      "id": "pixel-ring",
+      "name": "Pixels",
+      "src": "frames/pixel-ring.svg"
+    }
   ],
   "stickers": [
-    {
-      "id": "controller",
-      "name": "Controller",
-      "src": "stickers/controller.svg",
-      "defaults": { "x": 0.74, "y": 0.78, "scale": 0.36, "rotation": -12 },
-      "tint": {
-        "colors": ["#F3F0EA", "#DAD4CB"],
-        "suggested": { "name": "Green", "color": "#43A047" }
-      }
-    },
     {
       "id": "headset",
       "name": "Headset",
       "src": "stickers/headset.svg",
-      "defaults": { "x": 0.5, "y": 0.3, "scale": 0.62, "rotation": 0 },
+      "defaults": {
+        "x": 0.5,
+        "y": 0.34,
+        "scale": 0.78,
+        "rotation": 0
+      },
       "tint": {
         "colors": ["#43A047", "#2E7D32"],
-        "suggested": { "name": "Red", "color": "#E53935" }
+        "suggested": {
+          "name": "Red",
+          "color": "#E53935"
+        }
       }
     },
     {
-      "id": "face-buttons",
-      "name": "Buttons",
-      "src": "stickers/face-buttons.svg",
-      "defaults": { "x": 0.8, "y": 0.22, "scale": 0.24, "rotation": 0 }
+      "id": "controller",
+      "name": "Controller",
+      "src": "stickers/controller.svg",
+      "defaults": {
+        "x": 0.76,
+        "y": 0.78,
+        "scale": 0.36,
+        "rotation": -12
+      },
+      "tint": {
+        "colors": ["#F3F0EA", "#DAD4CB"],
+        "suggested": {
+          "name": "Green",
+          "color": "#43A047"
+        }
+      }
     },
     {
-      "id": "d-pad",
-      "name": "D-pad",
-      "src": "stickers/d-pad.svg",
-      "defaults": { "x": 0.2, "y": 0.22, "scale": 0.22, "rotation": -10 }
+      "id": "health-bar",
+      "name": "Health bar",
+      "src": "stickers/health-bar.svg",
+      "defaults": {
+        "x": 0.5,
+        "y": 0.9,
+        "scale": 0.42,
+        "rotation": 0
+      },
+      "tint": {
+        "colors": ["#43A047", "#81C784"],
+        "suggested": {
+          "name": "Gold",
+          "color": "#F9A825"
+        }
+      }
     },
     {
       "id": "pixel-heart",
       "name": "Extra life",
       "src": "stickers/pixel-heart.svg",
-      "defaults": { "x": 0.2, "y": 0.78, "scale": 0.22, "rotation": 0 },
+      "defaults": {
+        "x": 0.2,
+        "y": 0.78,
+        "scale": 0.22,
+        "rotation": 0
+      },
       "tint": {
         "colors": ["#E53935", "#B71C1C"],
-        "suggested": { "name": "Green", "color": "#43A047" }
+        "suggested": {
+          "name": "Green",
+          "color": "#43A047"
+        }
+      }
+    },
+    {
+      "id": "pixel-coin",
+      "name": "Coin",
+      "src": "stickers/pixel-coin.svg",
+      "defaults": {
+        "x": 0.84,
+        "y": 0.5,
+        "scale": 0.2,
+        "rotation": 0
       }
     },
     {
       "id": "trophy",
       "name": "Trophy",
       "src": "stickers/trophy.svg",
-      "defaults": { "x": 0.8, "y": 0.78, "scale": 0.26, "rotation": 8 },
+      "defaults": {
+        "x": 0.8,
+        "y": 0.78,
+        "scale": 0.26,
+        "rotation": 8
+      },
       "tint": {
         "colors": ["#F9A825", "#E0901A"],
-        "suggested": { "name": "Silver", "color": "#B0BEC5" }
+        "suggested": {
+          "name": "Silver",
+          "color": "#B0BEC5"
+        }
       }
     },
     {
-      "id": "power",
-      "name": "Power",
-      "src": "stickers/power.svg",
-      "defaults": { "x": 0.8, "y": 0.22, "scale": 0.22, "rotation": 0 },
+      "id": "arcade-stick",
+      "name": "Arcade stick",
+      "src": "stickers/arcade-stick.svg",
+      "defaults": {
+        "x": 0.22,
+        "y": 0.78,
+        "scale": 0.3,
+        "rotation": -8
+      },
       "tint": {
-        "colors": ["#43A047", "#2E7D32"],
-        "suggested": { "name": "Blue", "color": "#42A5F5" }
+        "colors": ["#E53935", "#B71C1C"],
+        "suggested": {
+          "name": "Blue",
+          "color": "#42A5F5"
+        }
       }
     }
   ],
@@ -78,13 +143,13 @@
       "assets": [
         "neon-ring",
         "pixel-ring",
-        "controller",
         "headset",
-        "face-buttons",
-        "d-pad",
+        "controller",
+        "health-bar",
         "pixel-heart",
+        "pixel-coin",
         "trophy",
-        "power"
+        "arcade-stick"
       ]
     }
   ]
