@@ -16,6 +16,7 @@ const paths = {
   camera: 'M4 8h3l2-3h6l2 3h3v11H4zM12 9.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7z',
   share: 'M12 15V3M7 8l5-5 5 5M5 13v7h14v-7',
   download: 'M12 4v11M7 10l5 5 5-5M5 20h14',
+  plus: 'M12 5v14M5 12h14',
   none: 'M12 3a9 9 0 100 18 9 9 0 000-18zM5.6 18.4L18.4 5.6',
   fit: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',
   external: 'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5',

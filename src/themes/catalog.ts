@@ -63,8 +63,7 @@ export type AssetInfo = {
   tint?: StickerTint;
 };
 
-/** Every frame and sticker by its global key, so a scene can mix assets from any theme. */
-export const assets: ReadonlyMap<string, AssetInfo> = new Map(
+const assetMap = new Map<string, AssetInfo>(
   themes.flatMap((t) => [
     ...t.frames.map((f): [string, AssetInfo] => [
       assetKey(t.id, f.id),
@@ -83,3 +82,11 @@ export const assets: ReadonlyMap<string, AssetInfo> = new Map(
     ]),
   ]),
 );
+
+/** Every frame and sticker by its global key, so a scene can mix assets from any theme. */
+export const assets: ReadonlyMap<string, AssetInfo> = assetMap;
+
+/** Adds an asset that is not part of a theme folder, such as an image the person brings. */
+export function registerAsset(info: AssetInfo) {
+  assetMap.set(info.key, info);
+}

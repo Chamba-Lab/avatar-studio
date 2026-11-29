@@ -12,20 +12,33 @@ type Props = {
   onFrame: (key: string | null) => void;
 };
 
+/** "No frame", shown once above every theme's frames. */
+export function NoFrameTile({
+  active,
+  onFrame,
+}: {
+  active: boolean;
+  onFrame: (key: string | null) => void;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label="No frame"
+      aria-pressed={active}
+      onClick={() => onFrame(null)}
+      className={`flex h-[76px] w-[76px] items-center justify-center rounded-full border-2 bg-ink text-muted ${tileBase} ${
+        active ? 'border-accent' : 'border-white/8'
+      }`}
+    >
+      <Icon name="none" size={24} />
+    </button>
+  );
+}
+
+/** One theme's frames, each previewed on the person's photo. */
 export function FrameTab({ theme, frame, photoPreview, onFrame }: Props) {
   return (
     <div className="flex flex-wrap gap-3">
-      <button
-        type="button"
-        aria-label="No frame"
-        aria-pressed={frame === null}
-        onClick={() => onFrame(null)}
-        className={`flex h-[76px] w-[76px] items-center justify-center rounded-full border-2 bg-ink text-muted ${tileBase} ${
-          frame === null ? 'border-accent' : 'border-white/8'
-        }`}
-      >
-        <Icon name="none" size={24} />
-      </button>
       {theme.frames.map((f) => {
         const key = assetKey(theme.id, f.id);
         return (

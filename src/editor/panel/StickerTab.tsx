@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { assetKey } from '../../themes/catalog.ts';
 import type { Theme } from '../../themes/types.ts';
 import { Icon } from '../../ui/Icon.tsx';
@@ -10,12 +11,15 @@ type Props = {
   /** Asset key of the sticker selected on the canvas, if any. */
   selectedRef: string | null;
   onSticker: (themeId: string, sticker: Theme['stickers'][number]) => void;
+  /** A tile shown before the stickers, such as "add your own image". */
+  leading?: ReactNode;
 };
 
 /** The theme's stickers as toggle tiles, with a count when there are copies. */
-export function StickerTab({ theme, usage, selectedRef, onSticker }: Props) {
+export function StickerTab({ theme, usage, selectedRef, onSticker, leading }: Props) {
   return (
     <div className="grid grid-cols-4 gap-2.5 sm:grid-cols-5 lg:grid-cols-4">
+      {leading}
       {theme.stickers.map((s, i) => {
         const key = assetKey(theme.id, s.id);
         const count = usage.get(key) ?? 0;
@@ -34,7 +38,7 @@ export function StickerTab({ theme, usage, selectedRef, onSticker }: Props) {
                 ? `bg-accent/12 ${focused ? 'border-accent' : 'border-accent/55'}`
                 : 'border-white/7 bg-raised hover:border-white/20'
             }`}
-            style={{ animationDelay: `${i * 30}ms` }}
+            style={{ animationDelay: `${Math.min(i, 8) * 30}ms` }}
           >
             <img
               src={s.src}
