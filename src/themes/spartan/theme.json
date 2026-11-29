@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "spartan",
+  "name": "Spartan",
+  "icon": "icon.svg",
+  "order": 35,
+  "frames": [
+    { "id": "shield-ring", "name": "Shield", "src": "frames/shield-ring.svg" },
+    { "id": "armor-ring", "name": "Armor", "src": "frames/armor-ring.svg" }
+  ],
+  "stickers": [
+    {
+      "id": "spartan-helmet",
+      "name": "Spartan helmet",
+      "src": "stickers/spartan-helmet.webp",
+      "defaults": { "x": 0.78, "y": 0.78, "scale": 0.34, "rotation": 0 }
+    },
+    {
+      "id": "energy-sword",
+      "name": "Energy sword",
+      "src": "stickers/energy-sword.webp",
+      "defaults": { "x": 0.24, "y": 0.74, "scale": 0.42, "rotation": 0 }
+    }
+  ],
+  "credits": [
+    {
+      "author": "Chamba Lab (fan art under Microsoft's Game Content Usage Rules)",
+      "assets": ["shield-ring", "armor-ring", "spartan-helmet", "energy-sword"]
+    }
+  ]
+}

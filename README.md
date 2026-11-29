@@ -39,3 +39,9 @@ Stickers, frames and whole themes are the easiest way to help. Read
 
 Code: [MIT](LICENSE). Images, Rakim and the Chamba Lab brand: all rights reserved, see
 [LICENSE-ASSETS.md](LICENSE-ASSETS.md).
+
+## Fan art notice
+
+Halo © Microsoft Corporation. The Spartan theme of Avatar Studio was created under Microsoft's
+["Game Content Usage Rules"](https://www.xbox.com/en-US/developers/rules) using assets from Halo,
+and it is not endorsed by or affiliated with Microsoft.
