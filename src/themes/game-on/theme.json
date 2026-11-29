@@ -24,7 +24,7 @@
       "defaults": {
         "x": 0.5,
         "y": 0.34,
-        "scale": 0.78,
+        "scale": 0.8,
         "rotation": 0
       },
       "tint": {
@@ -54,9 +54,20 @@
       }
     },
     {
-      "id": "health-bar",
-      "name": "Health bar",
-      "src": "stickers/health-bar.svg",
+      "id": "hp-mana",
+      "name": "Health and mana",
+      "src": "stickers/hp-mana.svg",
+      "defaults": {
+        "x": 0.5,
+        "y": 0.08,
+        "scale": 0.46,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "stamina",
+      "name": "Stamina",
+      "src": "stickers/stamina.svg",
       "defaults": {
         "x": 0.5,
         "y": 0.9,
@@ -64,10 +75,10 @@
         "rotation": 0
       },
       "tint": {
-        "colors": ["#43A047", "#81C784"],
+        "colors": ["#F9A825", "#FFE082"],
         "suggested": {
-          "name": "Gold",
-          "color": "#F9A825"
+          "name": "Green",
+          "color": "#43A047"
         }
       }
     },
@@ -145,7 +156,8 @@
         "pixel-ring",
         "headset",
         "controller",
-        "health-bar",
+        "hp-mana",
+        "stamina",
         "pixel-heart",
         "pixel-coin",
         "trophy",

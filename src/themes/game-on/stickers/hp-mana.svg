@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="84" viewBox="0 0 240 84"><g stroke="#111" stroke-linejoin="round" stroke-linecap="round" stroke-width="6">
+<rect x="6" y="10" width="228" height="64" rx="7" fill="#1B1820"/>
+<rect x="15" y="19" width="210" height="28" rx="2" fill="#3A2226" stroke="none"/>
+<rect x="15" y="19" width="152" height="28" fill="#43A047" stroke="none"/>
+<rect x="15" y="19" width="152" height="8" fill="#81C784" stroke="none"/>
+<rect x="15" y="40" width="152" height="7" fill="#2E7D32" stroke="none"/>
+<g stroke-linecap="butt"><path d="M30 19V47" stroke="#1B1820" stroke-width="1.8"/><path d="M45 19V47" stroke="#1B1820" stroke-width="1.8"/><path d="M60 19V47" stroke="#1B1820" stroke-width="1.8"/><path d="M75 19V47" stroke="#1B1820" stroke-width="1.8"/><path d="M90 19V47" stroke="#1B1820" stroke-width="3"/><path d="M105 19V47" stroke="#1B1820" stroke-width="1.8"/><path d="M120 19V47" stroke="#1B1820" stroke-width="1.8"/><path d="M135 19V47" stroke="#1B1820" stroke-width="1.8"/><path d="M150 19V47" stroke="#1B1820" stroke-width="1.8"/><path d="M165 19V47" stroke="#1B1820" stroke-width="3"/></g>
+<rect x="15" y="53" width="210" height="13" rx="2" fill="#1E2A44" stroke="none"/>
+<rect x="15" y="53" width="176" height="13" fill="#42A5F5" stroke="none"/>
+<rect x="15" y="53" width="176" height="4" fill="#90CAF9" stroke="none"/>
+<path d="M15 50h210" stroke="#111" stroke-width="3"/>
+<rect x="6" y="10" width="228" height="64" rx="7" fill="none"/>
+</g></svg>
