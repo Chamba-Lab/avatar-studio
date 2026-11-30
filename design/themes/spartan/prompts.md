@@ -26,12 +26,12 @@ Halo belongs to Microsoft. Fan art of it is allowed under Microsoft's
 
 | Id               | Method       | Status | Notes                                                      |
 | ---------------- | ------------ | ------ | ---------------------------------------------------------- |
-| `spartan-helmet` | Generate     | todo   | Green armoured helmet with the gold visor, front view      |
-| `energy-sword`   | Generate     | todo   | Twin-prong plasma blade, glowing blue                      |
-| `plasma-grenade` | Generate     | todo   | Glowing blue sphere with its small prongs                  |
-| `ring-world`     | Generate     | todo   | Small ring-shaped world in space, seen at an angle         |
-| `shield-ring`    | SVG (Claude) | todo   | Frame: hexagonal energy shield along the circle, blue-cyan |
-| `visor-ring`     | SVG (Claude) | todo   | Frame: gold visor reflection band                          |
+| `spartan-helmet` | Generate     | done   | Green armoured helmet with the gold visor, front view      |
+| `energy-sword`   | Generate     | done   | Twin-prong plasma blade, glowing blue                      |
+| `plasma-grenade` | Generate     | done   | Glowing blue sphere with its small prongs                  |
+| `ring-world`     | Generate     | done   | Small ring-shaped world in space, seen at an angle         |
+| `shield-ring`    | SVG (Claude) | done   | Frame: hexagonal energy shield along the circle, blue-cyan |
+| `hud-ring`       | SVG (Claude) | done   | Frame: shield bar, motion tracker and corner brackets      |
 
 Attach `home/brand/discord/avatar-christmas-1024.png` as the style reference to every prompt.
 Each prompt asks for 4 variations; pick one per item and save it with its id as the file name.
