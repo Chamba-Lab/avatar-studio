@@ -33,12 +33,9 @@ jobs:
       - run: npm run lint
       - run: npm test
 
-      # Served from https://chamba-lab.github.io/avatar-studio/ until the custom domain (v1.0).
+      # Served from the root of https://avatar-studio.chambalab.org/ (VITE_SITE_URL comes from .env).
       - name: Build
         run: npm run build
-        env:
-          BASE_PATH: /avatar-studio/
-          VITE_SITE_URL: https://chamba-lab.github.io/avatar-studio/
 
       - name: Upload Pages artifact
         if: github.event_name == 'push' && github.ref == 'refs/heads/master'
