@@ -33,6 +33,9 @@ export function useStickerSrc(
   const recolour = info?.tint && color ? color : undefined;
   const key = recolour || fill !== null ? `${ref}|${recolour ?? ''}|${fill ?? ''}` : null;
   const [, setReady] = useState(0);
+  // While a new colour or level is being drawn, keep showing the last drawn version, not the
+  // original file: otherwise dragging the level slider flashes a full bar between steps.
+  const [shown, setShown] = useState<{ ref: string; src: string } | null>(null);
 
   useEffect(() => {
     if (!key || !info || drawn.has(key)) return;
@@ -51,5 +54,7 @@ export function useStickerSrc(
     };
   }, [key, info, recolour, fill, ref]);
 
-  return (key && drawn.get(key)) || info?.src;
+  const ready = key ? drawn.get(key) : info?.src;
+  if (ready && (shown?.src !== ready || shown.ref !== ref)) setShown({ ref, src: ready });
+  return ready ?? (shown?.ref === ref ? shown.src : undefined) ?? info?.src;
 }

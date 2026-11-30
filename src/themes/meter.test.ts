@@ -15,6 +15,11 @@ describe('meterSvg', () => {
     expect(meterSvg(bar, -1)).toContain('id="meter" x="58" y="0" width="0"');
     expect(snapLevel(0.62)).toBeCloseTo(0.6);
   });
+  it('handles the single quotes of an SVG that Vite inlined', () => {
+    const inlined = bar.replaceAll('"', "'");
+    expect(meterSvg(inlined, 0.25)).toContain("id='meter' x='58' y='0' width='42'");
+    expect(hasMeterRect(inlined)).toBe(true);
+  });
   it('finds the meter rect', () => {
     expect(hasMeterRect(bar)).toBe(true);
     expect(hasMeterRect('<svg><rect width="3"/></svg>')).toBe(false);
