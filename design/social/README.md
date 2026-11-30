@@ -27,6 +27,5 @@ colours as the Konva transformer in `src/editor/AvatarStage.tsx`). The sources a
 To regenerate them (fonts load from `node_modules`, so run `npm ci` first), open each HTML file in
 Playwright and screenshot the element with the same id as the file name.
 
-`og:image` needs an absolute address. It is built from `VITE_SITE_URL` (`.env`, overridden in CI
-while the site lives under `github.io/avatar-studio/`). When the custom domain goes live, remove
-that override and `BASE_PATH` from `.github/workflows/ci.yml`.
+`og:image` needs an absolute address. It is built from `VITE_SITE_URL` in `.env`
+(`https://avatar-studio.chambalab.org/`).
