@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="60" viewBox="0 0 240 60"><defs><clipPath id="m"><rect id="meter" x="60" y="0" width="166" height="60"/></clipPath></defs>
+<rect x="36" y="13" width="198" height="34" rx="11" fill="#1B1820" stroke="#111" stroke-width="6"/>
+<rect x="60" y="21" width="166" height="18" rx="4" fill="#2A2631"/>
+<g clip-path="url(#m)"><rect x="60" y="21" width="166" height="18" rx="4" fill="#E53935"/><rect x="64" y="23.5" width="158" height="4.5" rx="2" fill="#FF8A80"/><rect x="60" y="34" width="166" height="5" rx="2" fill="#B71C1C"/>
+<path d="M82 21l-8 18M110 21l-8 18M138 21l-8 18M166 21l-8 18M194 21l-8 18M222 21l-8 18" stroke="#FF8A80" stroke-width="3" opacity=".55"/></g>
+<circle cx="30" cy="30" r="23" fill="#3A3542" stroke="#111" stroke-width="6"/>
+<path d="M12 31h36l-3 6H15z" fill="#E53935" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M15 25c10-2 20-2 30 0" fill="none" stroke="#6D6878" stroke-width="3" stroke-linecap="round"/></svg>
