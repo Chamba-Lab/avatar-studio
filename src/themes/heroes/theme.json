@@ -23,7 +23,7 @@
       "src": "stickers/visor.svg",
       "defaults": {
         "x": 0.5,
-        "y": 0.44,
+        "y": 0.47,
         "scale": 0.62,
         "rotation": 0
       },
@@ -41,7 +41,7 @@
       "src": "stickers/visor-blast.svg",
       "defaults": {
         "x": 0.81,
-        "y": 0.468,
+        "y": 0.5,
         "scale": 1.24,
         "rotation": 0
       },
@@ -59,7 +59,7 @@
       "src": "stickers/eye-flare.svg",
       "defaults": {
         "x": 0.43,
-        "y": 0.45,
+        "y": 0.48,
         "scale": 0.45,
         "rotation": 0
       },
@@ -77,7 +77,7 @@
       "src": "stickers/optic-blast.svg",
       "defaults": {
         "x": 0.66,
-        "y": 0.45,
+        "y": 0.48,
         "scale": 0.6,
         "rotation": 10
       },
