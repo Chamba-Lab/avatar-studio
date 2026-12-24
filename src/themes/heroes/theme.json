@@ -5,95 +5,95 @@
   "icon": "icon.svg",
   "order": 40,
   "frames": [
-    { "id": "action-ring", "name": "Action", "src": "frames/action-ring.svg" },
-    { "id": "beam-ring", "name": "Beam", "src": "frames/beam-ring.svg" }
+    {
+      "id": "blast-ring",
+      "name": "Blast",
+      "src": "frames/blast-ring.svg"
+    },
+    {
+      "id": "ruby-ring",
+      "name": "Ruby",
+      "src": "frames/ruby-ring.svg"
+    }
   ],
   "stickers": [
     {
       "id": "visor",
       "name": "Visor",
       "src": "stickers/visor.svg",
-      "defaults": { "x": 0.5, "y": 0.42, "scale": 0.55, "rotation": 0 },
+      "defaults": {
+        "x": 0.5,
+        "y": 0.44,
+        "scale": 0.62,
+        "rotation": 0
+      },
       "tint": {
-        "colors": ["#E53935", "#FF8A80", "#B71C1C"],
-        "suggested": { "name": "Cyan", "color": "#26C6DA" }
+        "colors": ["#FF1744", "#FF8A80", "#B71C1C"],
+        "suggested": {
+          "name": "Cyan",
+          "color": "#00B8D4"
+        }
+      }
+    },
+    {
+      "id": "visor-blast",
+      "name": "Visor blast",
+      "src": "stickers/visor-blast.svg",
+      "defaults": {
+        "x": 0.81,
+        "y": 0.468,
+        "scale": 1.24,
+        "rotation": 0
+      },
+      "tint": {
+        "colors": ["#FF1744", "#FF8A80", "#E53935"],
+        "suggested": {
+          "name": "Cyan",
+          "color": "#00B8D4"
+        }
+      }
+    },
+    {
+      "id": "eye-flare",
+      "name": "Eye glow",
+      "src": "stickers/eye-flare.svg",
+      "defaults": {
+        "x": 0.43,
+        "y": 0.45,
+        "scale": 0.45,
+        "rotation": 0
+      },
+      "tint": {
+        "colors": ["#FF1744", "#FF8A80", "#E53935"],
+        "suggested": {
+          "name": "Cyan",
+          "color": "#00B8D4"
+        }
       }
     },
     {
       "id": "optic-blast",
       "name": "Optic blast",
       "src": "stickers/optic-blast.svg",
-      "defaults": { "x": 0.74, "y": 0.46, "scale": 0.45, "rotation": 8 },
-      "tint": {
-        "colors": ["#E53935", "#FF8A80", "#B71C1C"],
-        "suggested": { "name": "Cyan", "color": "#26C6DA" }
-      }
-    },
-    {
-      "id": "domino-mask",
-      "name": "Mask",
-      "src": "stickers/domino-mask.svg",
-      "defaults": { "x": 0.5, "y": 0.4, "scale": 0.5, "rotation": 0 },
-      "tint": {
-        "colors": ["#1E63B8", "#5A9BE6", "#164C8F"],
-        "suggested": { "name": "Black", "color": "#2B2B33" }
-      }
-    },
-    {
-      "id": "impact-burst",
-      "name": "Impact",
-      "src": "stickers/impact-burst.svg",
-      "defaults": { "x": 0.8, "y": 0.2, "scale": 0.3, "rotation": 0 },
-      "tint": {
-        "colors": ["#F9A825", "#FFE082"],
-        "suggested": { "name": "Cyan", "color": "#26C6DA" }
-      }
-    },
-    {
-      "id": "shout-bubble",
-      "name": "Shout",
-      "src": "stickers/shout-bubble.svg",
-      "defaults": { "x": 0.78, "y": 0.2, "scale": 0.32, "rotation": 6 }
-    },
-    {
-      "id": "hero-crest",
-      "name": "Crest",
-      "src": "stickers/hero-crest.svg",
-      "defaults": { "x": 0.2, "y": 0.8, "scale": 0.28, "rotation": -8 },
-      "tint": {
-        "colors": ["#E53935", "#FF8A80", "#B71C1C"],
-        "suggested": { "name": "Blue", "color": "#1E63B8" }
-      }
-    },
-    {
-      "id": "power-bar",
-      "name": "Power bar",
-      "src": "stickers/power-bar.svg",
-      "defaults": { "x": 0.5, "y": 0.9, "scale": 0.5, "rotation": 0 },
-      "tint": {
-        "colors": ["#E53935", "#FF8A80", "#B71C1C"],
-        "suggested": { "name": "Cyan", "color": "#26C6DA" }
+      "defaults": {
+        "x": 0.66,
+        "y": 0.45,
+        "scale": 0.6,
+        "rotation": 10
       },
-      "meter": {
-        "default": 0.7,
-        "levels": [{ "upTo": 0.25, "color": "#F9A825" }]
+      "tint": {
+        "colors": ["#FF1744", "#FF8A80", "#E53935"],
+        "suggested": {
+          "name": "Cyan",
+          "color": "#00B8D4"
+        }
       }
     }
   ],
   "credits": [
     {
       "author": "Chamba Lab",
-      "assets": [
-        "action-ring",
-        "beam-ring",
-        "visor",
-        "optic-blast",
-        "domino-mask",
-        "impact-burst",
-        "shout-bubble",
-        "hero-crest",
-        "power-bar"
-      ]
+      "assets": ["blast-ring", "ruby-ring", "visor", "visor-blast", "eye-flare", "optic-blast"]
     }
   ]
 }
