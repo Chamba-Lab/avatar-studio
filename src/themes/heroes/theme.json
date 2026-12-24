@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "id": "heroes",
+  "name": "Heroes",
+  "icon": "icon.svg",
+  "order": 40,
+  "frames": [
+    {
+      "id": "blast-ring",
+      "name": "Blast",
+      "src": "frames/blast-ring.svg"
+    },
+    {
+      "id": "ruby-ring",
+      "name": "Ruby",
+      "src": "frames/ruby-ring.svg"
+    },
+    {
+      "id": "storm-ring",
+      "name": "Storm",
+      "src": "frames/storm-ring.svg"
+    }
+  ],
+  "stickers": [
+    {
+      "id": "visor",
+      "name": "Visor",
+      "src": "stickers/visor.svg",
+      "defaults": {
+        "x": 0.5,
+        "y": 0.47,
+        "scale": 0.62,
+        "rotation": 0
+      },
+      "tint": {
+        "colors": ["#FF1744", "#FF8A80", "#B71C1C"],
+        "suggested": {
+          "name": "Cyan",
+          "color": "#00B8D4"
+        }
+      }
+    },
+    {
+      "id": "visor-blast",
+      "name": "Visor blast",
+      "src": "stickers/visor-blast.svg",
+      "defaults": {
+        "x": 0.81,
+        "y": 0.5,
+        "scale": 1.24,
+        "rotation": 0
+      },
+      "tint": {
+        "colors": ["#FF1744", "#FF8A80", "#E53935"],
+        "suggested": {
+          "name": "Cyan",
+          "color": "#00B8D4"
+        }
+      }
+    },
+    {
+      "id": "eye-flare",
+      "name": "Eye glow",
+      "src": "stickers/eye-flare.svg",
+      "defaults": {
+        "x": 0.43,
+        "y": 0.48,
+        "scale": 0.45,
+        "rotation": 0
+      },
+      "tint": {
+        "colors": ["#FF1744", "#FF8A80", "#E53935"],
+        "suggested": {
+          "name": "Cyan",
+          "color": "#00B8D4"
+        }
+      }
+    },
+    {
+      "id": "optic-blast",
+      "name": "Optic blast",
+      "src": "stickers/optic-blast.svg",
+      "defaults": {
+        "x": 0.66,
+        "y": 0.48,
+        "scale": 0.6,
+        "rotation": 10
+      },
+      "tint": {
+        "colors": ["#FF1744", "#FF8A80", "#E53935"],
+        "suggested": {
+          "name": "Cyan",
+          "color": "#00B8D4"
+        }
+      }
+    },
+    {
+      "id": "lightning",
+      "name": "Storm bolt",
+      "src": "stickers/lightning.svg",
+      "defaults": {
+        "x": 0.78,
+        "y": 0.28,
+        "scale": 0.5,
+        "rotation": 0
+      },
+      "tint": {
+        "colors": ["#40C4FF", "#00B0FF", "#E1F5FE"],
+        "suggested": {
+          "name": "Purple",
+          "color": "#B388FF"
+        }
+      }
+    },
+    {
+      "id": "web-splat",
+      "name": "Web",
+      "src": "stickers/web-splat.svg",
+      "defaults": {
+        "x": 0.8,
+        "y": 0.74,
+        "scale": 0.38,
+        "rotation": 0
+      }
+    }
+  ],
+  "credits": [
+    {
+      "author": "Chamba Lab",
+      "assets": [
+        "blast-ring",
+        "ruby-ring",
+        "visor",
+        "visor-blast",
+        "eye-flare",
+        "optic-blast",
+        "storm-ring",
+        "lightning",
+        "web-splat"
+      ]
+    }
+  ]
+}

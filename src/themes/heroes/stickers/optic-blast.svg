@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+<defs>
+<linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF3F0"/><stop offset=".3" stop-color="#FF8A80"/><stop offset=".75" stop-color="#FF1744"/><stop offset="1" stop-color="#FF1744" stop-opacity="0"/></linearGradient>
+<linearGradient id="core" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#FFF3F0"/><stop offset="1" stop-color="#FFF3F0" stop-opacity="0"/></linearGradient>
+<linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E53935"/><stop offset=".7" stop-color="#E53935"/><stop offset="1" stop-color="#E53935" stop-opacity="0"/></linearGradient>
+<radialGradient id="burst"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".3" stop-color="#FFF3F0"/><stop offset=".6" stop-color="#FF1744" stop-opacity=".85"/><stop offset="1" stop-color="#E53935" stop-opacity="0"/></radialGradient>
+<filter id="wide" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+<filter id="mid" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter>
+</defs>
+<path d="M20 88L176 62v76L20 112z" fill="url(#fade)" opacity=".55" filter="url(#wide)"/>
+<path d="M22 91L180 72v56L22 109z" fill="url(#beam)" filter="url(#mid)"/>
+<path d="M22 95L156 100 22 105z" fill="url(#core)"/>
+<path d="M22 99L150 100 22 101z" fill="#FFFFFF"/>
+<circle cx="24" cy="100" r="30" fill="url(#burst)"/>
+<path d="M24 85.6l1.2 12 12 2.4-12 2.4-1.2 12-1.2-12-12-2.4 12-2.4z" fill="#FFFFFF" opacity=".9"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+<defs>
+<radialGradient id="halo"><stop offset="0" stop-color="#FF1744" stop-opacity=".85"/><stop offset=".45" stop-color="#E53935" stop-opacity=".55"/><stop offset="1" stop-color="#E53935" stop-opacity="0"/></radialGradient>
+<radialGradient id="core"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#FFF3F0"/><stop offset=".7" stop-color="#FF8A80"/><stop offset="1" stop-color="#FF1744" stop-opacity="0"/></radialGradient>
+<linearGradient id="h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF1744" stop-opacity="0"/><stop offset=".5" stop-color="#FFF3F0"/><stop offset="1" stop-color="#FF1744" stop-opacity="0"/></linearGradient>
+<linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF1744" stop-opacity="0"/><stop offset=".5" stop-color="#FFF3F0"/><stop offset="1" stop-color="#FF1744" stop-opacity="0"/></linearGradient>
+<filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+</defs>
+<circle cx="100" cy="100" r="62" fill="url(#halo)"/>
+<path d="M8 100l92-9 92 9-92 9z" fill="#FF1744" opacity=".7" filter="url(#b)"/>
+<path d="M14 100l86-3 86 3-86 3z" fill="url(#h)"/>
+<path d="M100 42l3 58-3 58-3-58z" fill="url(#v)"/>
+<path d="M70 70l60 60M130 70l-60 60" stroke="url(#h)" stroke-width="2" opacity=".7"/>
+<circle cx="100" cy="100" r="30" fill="url(#core)"/>
+</svg>
