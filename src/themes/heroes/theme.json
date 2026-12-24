@@ -14,6 +14,11 @@
       "id": "ruby-ring",
       "name": "Ruby",
       "src": "frames/ruby-ring.svg"
+    },
+    {
+      "id": "storm-ring",
+      "name": "Storm",
+      "src": "frames/storm-ring.svg"
     }
   ],
   "stickers": [
@@ -88,12 +93,51 @@
           "color": "#00B8D4"
         }
       }
+    },
+    {
+      "id": "lightning",
+      "name": "Storm bolt",
+      "src": "stickers/lightning.svg",
+      "defaults": {
+        "x": 0.78,
+        "y": 0.28,
+        "scale": 0.5,
+        "rotation": 0
+      },
+      "tint": {
+        "colors": ["#40C4FF", "#00B0FF", "#E1F5FE"],
+        "suggested": {
+          "name": "Purple",
+          "color": "#B388FF"
+        }
+      }
+    },
+    {
+      "id": "web-splat",
+      "name": "Web",
+      "src": "stickers/web-splat.svg",
+      "defaults": {
+        "x": 0.8,
+        "y": 0.74,
+        "scale": 0.38,
+        "rotation": 0
+      }
     }
   ],
   "credits": [
     {
       "author": "Chamba Lab",
-      "assets": ["blast-ring", "ruby-ring", "visor", "visor-blast", "eye-flare", "optic-blast"]
+      "assets": [
+        "blast-ring",
+        "ruby-ring",
+        "visor",
+        "visor-blast",
+        "eye-flare",
+        "optic-blast",
+        "storm-ring",
+        "lightning",
+        "web-splat"
+      ]
     }
   ]
 }

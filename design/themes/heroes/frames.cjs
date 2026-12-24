@@ -3,6 +3,7 @@
 // built from a wide blurred layer, a medium layer and a white-hot core.
 // blast-ring: one red energy arc running round the band, with a burst where it ends.
 // ruby-ring: twelve ruby segments set in the band, glowing onto its inner edge.
+// storm-ring: blue lightning crackling round a dark band.
 const fs = require('fs');
 const path = require('path');
 
@@ -10,7 +11,7 @@ const out = process.argv[2];
 const INK = '#111';
 const f1 = (n) => n.toFixed(1);
 const svg = (defs, body) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><defs>${defs}<clipPath id="c"><circle cx="200" cy="200" r="199"/></clipPath></defs><g clip-path="url(#c)">${body}</g></svg>\n`;
+  `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><defs>${defs}<clipPath id="c"><circle cx="200" cy="200" r="200"/></clipPath></defs><g clip-path="url(#c)">${body}</g></svg>\n`;
 const blur = (id, sd) =>
   `<filter id="${id}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${sd}"/></filter>`;
 const pt = (r, deg) => {
@@ -82,5 +83,101 @@ function rubyRing() {
   );
 }
 
+// Small seeded random so the generated frames are the same on every run.
+let seed = 11;
+const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+// storm-ring: dark band with blue lightning crackling round it (light: no outline). Each bolt is
+// built by midpoint displacement of the radius, so it zigzags irregularly like real lightning.
+function stormRing() {
+  const bolt = (from, to, amp) => {
+    let pts = [
+      [from, 182],
+      [to, 182],
+    ];
+    let a = amp;
+    for (let level = 0; level < 5; level++) {
+      const next = [pts[0]];
+      for (let i = 1; i < pts.length; i++) {
+        const [a0, r0] = pts[i - 1];
+        const [a1, r1] = pts[i];
+        const r = Math.min(196, Math.max(168, (r0 + r1) / 2 + (rand() * 2 - 1) * a));
+        next.push([(a0 + a1) / 2, r], pts[i]);
+      }
+      pts = next;
+      a *= 0.55;
+    }
+    return pts
+      .map(([deg, r], i) => {
+        const [x, y] = pt(r, deg);
+        return `${i ? 'L' : 'M'}${f1(x)} ${f1(y)}`;
+      })
+      .join('');
+  };
+  const main = [
+    [-20, 95, 16],
+    [120, 215, 16],
+    [235, 330, 16],
+  ]
+    .map(([a, b, amp]) => bolt(a, b, amp))
+    .join('');
+  const thin = [
+    [60, 140, 12],
+    [190, 260, 12],
+    [300, 380, 12],
+  ]
+    .map(([a, b, amp]) => bolt(a, b, amp))
+    .join('');
+  // Short jagged forks jutting in and out of the main bolts, so they read as lightning, not wire.
+  const forks = [
+    [30, 1],
+    [70, -1],
+    [160, 1],
+    [270, -1],
+    [300, 1],
+  ]
+    .map(([deg, dir]) => {
+      const steps = [
+        [0, 0],
+        [3, 6],
+        [1, 11],
+        [5, 16],
+      ];
+      return steps
+        .map(([da, dr], i) => {
+          const r = Math.min(198, Math.max(164, 182 + dir * dr));
+          const [x, y] = pt(r, deg + da);
+          return `${i ? 'L' : 'M'}${f1(x)} ${f1(y)}`;
+        })
+        .join('');
+    })
+    .join('');
+  const flashes = [95, 215, 330]
+    .map((a) => {
+      const [x, y] = pt(182, a);
+      return `<circle cx="${f1(x)}" cy="${f1(y)}" r="20" fill="url(#flash)"/>`;
+    })
+    .join('');
+  const light = (d, w) =>
+    `<path d="${d}" fill="none" stroke="#00B0FF" stroke-width="${w * 2.6}" stroke-linejoin="miter" stroke-linecap="round" opacity=".55" filter="url(#w)"/>` +
+    `<path d="${d}" fill="none" stroke="#40C4FF" stroke-width="${w}" stroke-linejoin="miter" stroke-linecap="round" filter="url(#m)"/>` +
+    `<path d="${d}" fill="none" stroke="#FFFFFF" stroke-width="${w * 0.4}" stroke-linejoin="miter" stroke-linecap="round"/>`;
+  const defs =
+    blur('w', 6) +
+    blur('m', 1.2) +
+    `<radialGradient id="flash"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#E1F5FE"/><stop offset=".65" stop-color="#40C4FF" stop-opacity=".7"/><stop offset="1" stop-color="#00B0FF" stop-opacity="0"/></radialGradient>`;
+  return svg(
+    defs,
+    `<circle cx="200" cy="200" r="183" fill="none" stroke="${INK}" stroke-width="34"/>` +
+      `<circle cx="200" cy="200" r="182" fill="none" stroke="#1B2433" stroke-width="24"/>` +
+      `<circle cx="200" cy="200" r="191" fill="none" stroke="#2C3A50" stroke-width="3"/>` +
+      light(thin, 2.4) +
+      light(forks, 2.6) +
+      light(main, 4.5) +
+      flashes,
+  );
+}
+
 fs.writeFileSync(path.join(out, 'blast-ring.svg'), blastRing());
 fs.writeFileSync(path.join(out, 'ruby-ring.svg'), rubyRing());
+fs.writeFileSync(path.join(out, 'storm-ring.svg'), stormRing());
